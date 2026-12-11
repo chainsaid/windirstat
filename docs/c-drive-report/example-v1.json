@@ -1,0 +1,188 @@
+{
+  "schema_version": "1.0",
+  "volume": {
+    "root": "C:\\",
+    "total_bytes": "536870912000",
+    "free_bytes": "64424509440"
+  },
+  "scan": {
+    "started_at": "2026-12-11T08:30:00Z",
+    "finished_at": "2026-12-11T08:31:00Z",
+    "scanner_version": "fixture",
+    "coverage": "partial",
+    "issues": [
+      {
+        "code": "access_denied",
+        "directory_id": "protected"
+      },
+      {
+        "code": "links_skipped",
+        "directory_id": "root"
+      }
+    ]
+  },
+  "privacy": {
+    "profile": "ai_share_v1",
+    "file_contents_included": false,
+    "personal_file_names_included": false
+  },
+  "directories": [
+    {
+      "id": "root",
+      "parent_id": null,
+      "name": "C:\\",
+      "visibility": "named",
+      "children": "expanded",
+      "file_count": 36000,
+      "last_modified_at": null,
+      "size": {
+        "logical_bytes": "214748364800",
+        "allocated_bytes": "218000000000"
+      }
+    },
+    {
+      "id": "program_files",
+      "parent_id": "root",
+      "name": "Program Files",
+      "visibility": "named",
+      "children": "expanded",
+      "file_count": 12000,
+      "last_modified_at": null,
+      "size": {
+        "logical_bytes": "53687091200",
+        "allocated_bytes": "54000000000"
+      }
+    },
+    {
+      "id": "editor_install",
+      "parent_id": "program_files",
+      "name": "Example IDE",
+      "visibility": "named",
+      "children": "summarized",
+      "file_count": 8300,
+      "last_modified_at": null,
+      "size": {
+        "logical_bytes": "8589934592",
+        "allocated_bytes": "8800000000"
+      }
+    },
+    {
+      "id": "users",
+      "parent_id": "root",
+      "name": "Users",
+      "visibility": "named",
+      "children": "expanded",
+      "file_count": 15000,
+      "last_modified_at": null,
+      "size": {
+        "logical_bytes": "107374182400",
+        "allocated_bytes": "108000000000"
+      }
+    },
+    {
+      "id": "profile_1",
+      "parent_id": "users",
+      "name": "[profile-1]",
+      "visibility": "redacted",
+      "children": "expanded",
+      "file_count": 11000,
+      "last_modified_at": null,
+      "size": {
+        "logical_bytes": "75161927680",
+        "allocated_bytes": "76000000000"
+      }
+    },
+    {
+      "id": "appdata",
+      "parent_id": "profile_1",
+      "name": "AppData",
+      "visibility": "named",
+      "children": "expanded",
+      "file_count": 6000,
+      "last_modified_at": null,
+      "size": {
+        "logical_bytes": "53687091200",
+        "allocated_bytes": "54000000000"
+      }
+    },
+    {
+      "id": "local",
+      "parent_id": "appdata",
+      "name": "Local",
+      "visibility": "named",
+      "children": "expanded",
+      "file_count": 5500,
+      "last_modified_at": null,
+      "size": {
+        "logical_bytes": "48318382080",
+        "allocated_bytes": "49000000000"
+      }
+    },
+    {
+      "id": "old_cache",
+      "parent_id": "local",
+      "name": "ExampleAgent-OldCache",
+      "visibility": "named",
+      "children": "summarized",
+      "file_count": 320,
+      "last_modified_at": null,
+      "size": {
+        "logical_bytes": "21474836480",
+        "allocated_bytes": "22000000000"
+      }
+    },
+    {
+      "id": "personal",
+      "parent_id": "profile_1",
+      "name": "[personal-data]",
+      "visibility": "redacted",
+      "children": "summarized",
+      "file_count": 4000,
+      "last_modified_at": null,
+      "size": {
+        "logical_bytes": "16106127360",
+        "allocated_bytes": "17000000000"
+      }
+    },
+    {
+      "id": "protected",
+      "parent_id": "root",
+      "name": "System Volume Information",
+      "visibility": "named",
+      "children": "unknown",
+      "file_count": null,
+      "last_modified_at": null,
+      "size": {
+        "logical_bytes": null,
+        "allocated_bytes": null
+      }
+    }
+  ],
+  "inventory": {
+    "status": "partial",
+    "software": [
+      {
+        "id": "editor",
+        "name": "Example IDE",
+        "version": "4.2",
+        "source": "uninstall_registry"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "directory_id": "editor_install",
+      "software_id": "editor",
+      "kind": "install_location_match",
+      "source": "uninstall_registry",
+      "matched_rule": null
+    },
+    {
+      "directory_id": "old_cache",
+      "software_id": null,
+      "kind": "directory_layout_match",
+      "source": "directory_layout",
+      "matched_rule": "example_agent_model_cache_v1"
+    }
+  ]
+}

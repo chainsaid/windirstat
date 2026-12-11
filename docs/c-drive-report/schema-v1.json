@@ -1,0 +1,365 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "WinDirStat C drive report v1",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "volume",
+    "scan",
+    "privacy",
+    "directories",
+    "inventory",
+    "evidence"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "volume": {
+      "type": "object",
+      "required": [
+        "root",
+        "total_bytes",
+        "free_bytes"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "root": {
+          "const": "C:\\"
+        },
+        "total_bytes": {
+          "$ref": "#/$defs/bytes"
+        },
+        "free_bytes": {
+          "$ref": "#/$defs/bytes"
+        }
+      }
+    },
+    "scan": {
+      "type": "object",
+      "required": [
+        "started_at",
+        "finished_at",
+        "scanner_version",
+        "coverage",
+        "issues"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "started_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]+)?Z$"
+        },
+        "finished_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]+)?Z$"
+        },
+        "scanner_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "coverage": {
+          "enum": [
+            "partial",
+            "unknown"
+          ]
+        },
+        "issues": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/issue"
+          }
+        }
+      }
+    },
+    "privacy": {
+      "type": "object",
+      "required": [
+        "profile",
+        "file_contents_included",
+        "personal_file_names_included"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "profile": {
+          "const": "ai_share_v1"
+        },
+        "file_contents_included": {
+          "const": false
+        },
+        "personal_file_names_included": {
+          "const": false
+        }
+      }
+    },
+    "directories": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/directory"
+      },
+      "minItems": 1
+    },
+    "inventory": {
+      "type": "object",
+      "required": [
+        "status",
+        "software"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": [
+            "collected",
+            "partial",
+            "not_collected"
+          ]
+        },
+        "software": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/software"
+          }
+        }
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/evidence"
+      }
+    }
+  },
+  "$defs": {
+    "bytes": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)$"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_-]*$"
+    },
+    "sizes": {
+      "type": "object",
+      "required": [
+        "logical_bytes",
+        "allocated_bytes"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "logical_bytes": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/bytes"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "allocated_bytes": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/bytes"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "issue": {
+      "type": "object",
+      "required": [
+        "code",
+        "directory_id"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "enum": [
+            "access_denied",
+            "links_skipped",
+            "scan_incomplete",
+            "inventory_incomplete",
+            "export_failed",
+            "other"
+          ]
+        },
+        "directory_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "directory": {
+      "type": "object",
+      "required": [
+        "id",
+        "parent_id",
+        "name",
+        "visibility",
+        "children",
+        "file_count",
+        "last_modified_at",
+        "size"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "parent_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "visibility": {
+          "enum": [
+            "named",
+            "redacted"
+          ]
+        },
+        "children": {
+          "enum": [
+            "expanded",
+            "summarized",
+            "unknown"
+          ]
+        },
+        "file_count": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "last_modified_at": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]+)?Z$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "size": {
+          "$ref": "#/$defs/sizes"
+        }
+      }
+    },
+    "software": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "version",
+        "source"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source": {
+          "enum": [
+            "uninstall_registry",
+            "app_package",
+            "package_manager"
+          ]
+        }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "required": [
+        "directory_id",
+        "software_id",
+        "kind",
+        "source",
+        "matched_rule"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "directory_id": {
+          "$ref": "#/$defs/id"
+        },
+        "software_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "kind": {
+          "enum": [
+            "install_location_match",
+            "package_location_match",
+            "directory_layout_match"
+          ]
+        },
+        "source": {
+          "enum": [
+            "uninstall_registry",
+            "app_package",
+            "package_manager",
+            "directory_layout"
+          ]
+        },
+        "matched_rule": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    }
+  }
+}
